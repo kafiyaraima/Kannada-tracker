@@ -1,0 +1,324 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  color: #242044;
+  background: linear-gradient(145deg, #fff2c9 0%, #ffe1e7 48%, #dff5ff 100%);
+  font-family: "Nunito", "Noto Sans Kannada", "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+.dashboard {
+  width: min(100%, 560px);
+  padding: clamp(24px, 7vw, 40px);
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 28px;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 20px 55px rgb(75 54 116 / 14%);
+}
+
+.welcome {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #8a45c3;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.welcome-message {
+  max-width: 380px;
+  margin: 14px auto 0;
+  color: #656078;
+  line-height: 1.6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 30px 0;
+}
+
+.stat-card {
+  padding: 20px 12px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.stat-card:first-child {
+  background: #fff0c2;
+}
+
+.stat-card:last-child {
+  background: #e7dcff;
+}
+
+.stat-card.missed-card {
+  background: #dff3ff;
+}
+
+.stat-label,
+.stat-note {
+  margin: 0;
+  color: #615b75;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.stat-value {
+  margin: 8px 0 2px;
+  color: #38285e;
+  font-size: 2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-note {
+  font-size: 0.8rem;
+}
+
+.daily-lesson {
+  padding: 24px;
+  border-radius: 22px;
+  background: #e5f7ed;
+  text-align: center;
+}
+
+.daily-lesson h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.daily-lesson p {
+  margin: 10px 0 20px;
+  color: #565e5b;
+  line-height: 1.5;
+}
+
+.motivation {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: #fff3dc;
+  text-align: center;
+}
+
+.motivation h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.motivation blockquote {
+  margin: 10px 0;
+  color: #5d4778;
+  font-family: Georgia, "Noto Serif Kannada", serif;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.motivation blockquote p,
+#motivation-message {
+  margin: 0;
+}
+
+#motivation-message {
+  color: #615b75;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+#complete-lesson {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 15px;
+  color: #fff;
+  background: #7450c8;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+#complete-lesson:hover {
+  background: #5e3cac;
+  transform: translateY(-2px);
+}
+
+#complete-lesson:focus-visible {
+  outline: 3px solid #38285e;
+  outline-offset: 3px;
+}
+
+.confetti-burst {
+  position: fixed;
+  z-index: 10;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 17px;
+  border-radius: 2px;
+  background: var(--piece-color);
+  animation: confetti-burst 1300ms ease-out forwards;
+}
+
+.confetti-piece--round {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.blast-joke {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: min(340px, calc(100vw - 32px));
+  padding: 14px 18px;
+  border: 2px solid #7450c8;
+  border-radius: 18px;
+  color: #38285e;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(56 40 94 / 24%);
+  font-family: "Nunito", "Noto Sans Kannada", "Segoe UI", sans-serif;
+  line-height: 1.4;
+  text-align: center;
+  transform: translate(-50%, 0) scale(0.65);
+  animation: joke-pop-up 65000ms ease-out forwards;
+}
+
+.blast-joke__label {
+  display: block;
+  margin-bottom: 5px;
+  color: #8a45c3;
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.blast-joke__setup,
+.blast-joke__punchline {
+  display: block;
+}
+
+.blast-joke__punchline {
+  margin-top: 5px;
+  font-weight: 900;
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--x), var(--y))
+      rotate(var(--spin)) scale(0.75);
+  }
+}
+
+@keyframes joke-pop-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.65);
+  }
+
+  2% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1);
+  }
+
+  4% {
+    opacity: 1;
+    transform: translate(-50%, -130px) scale(1);
+  }
+
+  98% {
+    opacity: 1;
+    transform: translate(-50%, -130px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -130px) scale(0.9);
+  }
+}
+
+@media (max-width: 500px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-card.missed-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 14px;
+  }
+
+  .stats {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 16px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #complete-lesson {
+    transition: none;
+  }
+
+  .confetti-piece {
+    display: none;
+  }
+
+  .blast-joke {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1);
+    animation: none;
+  }
+}

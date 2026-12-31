@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A cheerful tracker for learning Kannada every day.">
+  <title>Kannada Learning Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="welcome">
+      <p class="eyebrow">ನಮಸ್ಕಾರ! Hello!</p>
+      <h1>Your Kannada journey</h1>
+      <p class="welcome-message">A little Kannada every day adds up. Ready for today's lesson?</p>
+    </header>
+
+    <section class="stats" aria-label="Your learning progress">
+      <article class="stat-card">
+        <p class="stat-label">Daily streak</p>
+        <p class="stat-value"><span id="streak-count">0</span> <span aria-hidden="true">🔥</span></p>
+        <p class="stat-note">days in a row</p>
+      </article>
+
+      <article class="stat-card">
+        <p class="stat-label">Lessons completed</p>
+        <p class="stat-value"><span id="lesson-count">0</span> <span aria-hidden="true">📚</span></p>
+        <p class="stat-note">lessons so far</p>
+      </article>
+
+      <article class="stat-card missed-card">
+        <p class="stat-label">Days missed</p>
+        <p class="stat-value"><span id="missed-count">0</span> <span aria-hidden="true">🌱</span></p>
+        <p class="stat-note">days between lessons</p>
+      </article>
+    </section>
+
+    <section class="daily-lesson" aria-labelledby="daily-lesson-title">
+      <h2 id="daily-lesson-title">Today's lesson</h2>
+      <p>Show up, learn something new, and keep your streak going!</p>
+      <button id="complete-lesson" type="button">Complete today's lesson</button>
+    </section>
+
+    <section class="motivation" aria-label="A little encouragement">
+      <h2>A little reminder</h2>
+      <blockquote>
+        <p>“Consistency is built by coming back, one small step at a time.”</p>
+      </blockquote>
+      <p id="motivation-message" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
