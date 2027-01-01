@@ -10,8 +10,8 @@ const missedDaysStorageKey = "kannada-missed-days";
 const dateStorageKey = "kannada-last-completion-date";
 const dailyJokes = [
   {
-    setup: "What do you call a sleeping dinosaur?",
-    punchline: "A dino-snore!"
+    setup: "Why did the student bring a ladder to school?",
+    punchline: "To get to high school!"
   },
   {
     setup: "What do you call a bear with no teeth?",
@@ -26,12 +26,120 @@ const dailyJokes = [
     punchline: "It was already stuffed!"
   },
   {
-    setup: "Why did the student bring a ladder to school?",
-    punchline: "To get to high school!"
+    setup: "What do you call a sleeping dinosaur?",
+    punchline: "A dino-snore!"
   },
   {
     setup: "Why did the music teacher need a ladder?",
     punchline: "To reach the high notes!"
+  },
+  {
+    setup: "Why did the student eat their homework?",
+    punchline: "The teacher said it was a piece of cake!"
+  },
+  {
+    setup: "Why was the math book sad?",
+    punchline: "It had too many problems!"
+  },
+  {
+    setup: "Why did the computer go to the doctor?",
+    punchline: "It caught a virus!"
+  },
+  {
+    setup: "What kind of tree fits in your hand?",
+    punchline: "A palm tree!"
+  },
+  {
+    setup: "Why did the cookie go to the nurse?",
+    punchline: "It was feeling crummy!"
+  },
+  {
+    setup: "What do you call cheese that isn't yours?",
+    punchline: "Nacho cheese!"
+  },
+  {
+    setup: "Why did the banana go to the doctor?",
+    punchline: "It wasn't peeling well!"
+  },
+  {
+    setup: "What did one wall say to the other wall?",
+    punchline: "I'll meet you at the corner!"
+  },
+  {
+    setup: "Why did the orange stop rolling?",
+    punchline: "It ran out of juice!"
+  },
+  {
+    setup: "What do you call a pig that knows karate?",
+    punchline: "A pork chop!"
+  },
+  {
+    setup: "Why did the golfer bring two pairs of pants?",
+    punchline: "In case they got a hole in one!"
+  },
+  {
+    setup: "What do you call a fish wearing a bow tie?",
+    punchline: "Sofishticated!"
+  },
+  {
+    setup: "Why did the scarecrow win an award?",
+    punchline: "It was outstanding in its field!"
+  },
+  {
+    setup: "What did the zero say to the eight?",
+    punchline: "Nice belt!"
+  },
+  {
+    setup: "Why was the broom late?",
+    punchline: "It swept in!"
+  },
+  {
+    setup: "What do you call a funny mountain?",
+    punchline: "Hill-arious!"
+  },
+  {
+    setup: "Why did the tomato turn red?",
+    punchline: "It saw the salad dressing!"
+  },
+  {
+    setup: "What do you call a dinosaur with a great vocabulary?",
+    punchline: "A thesaurus!"
+  },
+  {
+    setup: "Why did the student bring a pencil to bed?",
+    punchline: "To draw the curtains!"
+  },
+  {
+    setup: "What do you call a snowman in summer?",
+    punchline: "A puddle!"
+  },
+  {
+    setup: "Why did the lemon stop halfway up the hill?",
+    punchline: "It ran out of zest!"
+  },
+  {
+    setup: "What do clouds wear under their clothes?",
+    punchline: "Thunderwear!"
+  },
+  {
+    setup: "Why did the chicken join a band?",
+    punchline: "Because it had the drumsticks!"
+  },
+  {
+    setup: "What do you call a belt made of watches?",
+    punchline: "A waist of time!"
+  },
+  {
+    setup: "Why couldn't the pony sing?",
+    punchline: "It was a little horse!"
+  },
+  {
+    setup: "What do you call a happy cowboy?",
+    punchline: "A jolly rancher!"
+  },
+  {
+    setup: "Why did the calendar feel popular?",
+    punchline: "It had lots of dates!"
   }
 ];
 
@@ -43,8 +151,8 @@ function getLocalDateString(date) {
   return `${year}-${month}-${day}`;
 }
 
-function getDailyJoke() {
-  const todayString = getLocalDateString(new Date());
+function getDailyJoke(date = new Date()) {
+  const todayString = getLocalDateString(date);
   const dayNumber = Math.floor(Date.parse(`${todayString}T00:00:00Z`) / 86400000);
   const jokeIndex = dayNumber % dailyJokes.length;
 
